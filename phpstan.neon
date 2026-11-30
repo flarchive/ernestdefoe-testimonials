@@ -1,0 +1,20 @@
+includes:
+    - vendor/flarum/phpstan/extension.neon
+
+parameters:
+    # One process: flarum/phpstan's bootstrap installs a test forum the first
+    # time it runs, and parallel workers each start that install at once on a
+    # fresh checkout (CI), failing with Install\StepFailed.
+    parallel:
+        maximumNumberOfProcesses: 1
+    level: 6
+    paths:
+        - extend.php
+        - src
+    # Implement Page Builder's interface and read Depot's model or Astrolabe's formatter: those are
+    # only there when that extension is enabled (extend.php only calls them then).
+    excludePaths:
+        - src/Astrolabe
+        - src/Widget
+        - src/Depot
+        - src/Syllabus
